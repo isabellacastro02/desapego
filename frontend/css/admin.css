@@ -1,0 +1,417 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f3ef;
+  color: #34352f;
+}
+
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 35px 25px;
+}
+
+.logo {
+  color: #34352f;
+  text-decoration: none;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #9b8064;
+}
+
+/* LOGIN */
+
+.login {
+  max-width: 430px;
+  margin: 80px auto;
+  padding: 45px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+.login .logo {
+  display: inline-block;
+  margin-bottom: 35px;
+}
+
+.etiqueta {
+  color: #9b8064;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.login h1,
+.introducao h1 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #ddd8cf;
+  border-radius: 7px;
+  background: #fff;
+  color: #34352f;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #9b8064;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 13px 22px;
+  background: #52664b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #394b34;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.login button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.voltar {
+  display: inline-block;
+  margin-top: 25px;
+  color: #777;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.voltar:hover {
+  color: #52664b;
+}
+
+.mensagem {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e3ded5;
+}
+
+.cabecalho p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.acoes-topo a {
+  color: #52664b;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.secundario {
+  background: #e9e5de;
+  color: #45453f;
+}
+
+.secundario:hover {
+  background: #dcd6cc;
+}
+
+/* INTRODUÇÃO */
+
+.introducao {
+  padding: 45px 0 35px;
+}
+
+.introducao h1 {
+  margin-bottom: 10px;
+  font-size: 42px;
+}
+
+.introducao > p:last-child {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+
+.formulario {
+  padding: 30px;
+  background: #fff;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.formulario h2,
+.anuncios h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 22px;
+}
+
+.campos > div {
+  min-width: 0;
+}
+
+.campo-grande {
+  grid-column: 1 / -1;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* LISTA DE PRODUTOS */
+
+.anuncios {
+  margin-top: 55px;
+}
+
+.anuncios h2 {
+  margin-bottom: 8px;
+}
+
+#total-anuncios {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.lista-anuncios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.anuncio-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.anuncio-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.anuncio-info {
+  padding: 18px;
+  flex: 1;
+}
+
+.anuncio-info h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.anuncio-info p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+
+.anuncio-info strong {
+  display: block;
+  color: #52664b;
+  font-size: 18px;
+  margin-top: 12px;
+}
+
+.botoes-card {
+  display: flex;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.botoes-card button {
+  flex: 1;
+}
+
+.botoes-card .excluir {
+  background: #a34d42;
+}
+
+.botoes-card .excluir:hover {
+  background: #80382f;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+  .container {
+    padding: 20px 15px;
+  }
+
+  .login {
+    margin: 35px auto;
+    padding: 28px 22px;
+  }
+
+  .cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .acoes-topo {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .introducao {
+    padding: 35px 0 25px;
+  }
+
+  .introducao h1 {
+    font-size: 34px;
+  }
+
+  .formulario {
+    padding: 20px 16px;
+  }
+
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-grande {
+    grid-column: auto;
+  }
+
+  .lista-anuncios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .anuncio-card img {
+    height: 160px;
+  }
+
+  .anuncio-info {
+    padding: 12px;
+  }
+
+  .botoes-card {
+    padding: 0 10px 12px;
+    flex-direction: column;
+  }
+}
+
+/* CAMPO DE ENVIO DE FOTO */
+#foto {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #b8b8b8;
+  border-radius: 8px;
+  background: #fafafa;
+  font-family: Arial, sans-serif;
+  color: #555;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#foto:hover {
+  border-color: #222;
+  background: #f1f1f1;
+}
+
+#foto::file-selector-button {
+  background: #292929;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin-right: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#foto::file-selector-button:hover {
+  background: #555;
+}
+
+/* PRÉVIA DA FOTO */
+.preview-foto {
+  display: block;
+  max-width: 220px;
+  max-height: 220px;
+  object-fit: cover;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}

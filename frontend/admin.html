@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel administrativo | Desapegos</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <main class="container">
+
+    <section id="tela-login" class="login">
+      <a href="index.html" class="logo">desapegos<span>.</span></a>
+      <p class="etiqueta">ÁREA RESTRITA</p>
+      <h1>Entrar no painel</h1>
+
+      <form id="form-login">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" required autocomplete="username">
+
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" required autocomplete="current-password">
+
+        <button type="submit">Entrar</button>
+        <p id="erro-login" class="mensagem"></p>
+      </form>
+
+      <a href="index.html" class="voltar">← Voltar ao site</a>
+    </section>
+
+    <section id="painel" hidden>
+      <header class="cabecalho">
+        <div>
+          <a href="index.html" class="logo">desapegos<span>.</span></a>
+          <p>Gerenciamento de anúncios</p>
+        </div>
+        <div class="acoes-topo">
+          <a href="index.html">Ver site</a>
+          <button id="btn-sair" class="secundario">Sair</button>
+        </div>
+      </header>
+
+      <section class="introducao">
+        <p class="etiqueta">ÁREA ADMINISTRATIVA</p>
+        <h1>Seus desapegos.</h1>
+        <p>Cadastre, edite ou exclua roupas, sapatos, acessórios e brinquedos.</p>
+      </section>
+
+      <section class="formulario">
+        <h2 id="titulo-form">Adicionar um produto</h2>
+
+        <form id="form-anuncio">
+          <input type="hidden" id="anuncio-id">
+
+          <div class="campos">
+            <div>
+              <label for="nome">Nome do produto</label>
+              <input id="nome" required placeholder="Ex.: Blusa infantil">
+            </div>
+
+            <div>
+              <label for="categoria">Categoria</label>
+              <select id="categoria" required>
+                <option value="">Selecione</option>
+                <option value="Blusas">Blusas</option>
+                <option value="Calças">Calças</option>
+                <option value="Vestidos">Vestidos</option>
+                <option value="Saias">Saias</option>
+                <option value="Shorts">Shorts</option>
+                <option value="Casacos">Casacos</option>
+                <option value="Roupas infantis">Roupas infantis</option>
+                <option value="Calçados">Calçados</option>
+                <option value="Sapatos">Sapatos</option>
+                <option value="Acessórios">Acessórios</option>
+                <option value="Brinquedos">Brinquedos</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tamanho">Tamanho ou informação</label>
+              <input id="tamanho" placeholder="Ex.: M, 38, 2 anos ou não se aplica">
+            </div>
+
+            <div>
+              <label for="estado">Condição</label>
+              <select id="estado" required>
+                <option value="">Selecione</option>
+                <option>Novo</option>
+                <option>Seminovo</option>
+                <option>Usado em bom estado</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="preco">Preço (R$)</label>
+              <input id="preco" type="number" min="0" step="0.01" required placeholder="0,00">
+            </div>
+
+            <div>
+              <label for="whatsapp">WhatsApp com DDD</label>
+              <input id="whatsapp" type="tel" placeholder="5519999999999">
+            </div>
+
+           <div class="campo-grande">
+              <label for="foto">Foto do produto</label>
+              <input id="foto" type="file" accept="image/*" required >
+
+           <img id="preview-foto" alt="Prévia da foto selecionada" hidden style="max-width: 220px; margin-top: 12px; border-radius: 8px;" >
+          </div>
+
+          <div class="campo-grande">
+            <label for="descricao">Descrição</label>
+
+          <textarea id="descricao" rows="3" required placeholder="Conte um pouco sobre o produto..." ></textarea>
+          </div>
+
+          <div class="botoes">
+            <button id="btn-salvar" type="submit">Cadastrar produto</button>
+            <button id="btn-cancelar" class="secundario" type="button" hidden>Cancelar edição</button>
+          </div>
+
+          <p id="mensagem-form" class="mensagem"></p>
+        </form>
+      </section>
+
+      <section class="anuncios">
+        <h2>Produtos cadastrados</h2>
+        <p id="total-anuncios"></p>
+        <div id="lista-anuncios" class="lista-anuncios"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
