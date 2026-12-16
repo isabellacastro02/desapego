@@ -60,7 +60,11 @@ app.get('/', (req, res) => {
 
 // Conexão com o banco nas rotas da API
 app.use('/api', async (req, res, next) => {
-  if (req.path === '/' || req.path === '') {
+  if (
+    req.path === '/' ||
+    req.path === '' ||
+    req.path === '/admin/login'
+  ) {
     return next();
   }
 
