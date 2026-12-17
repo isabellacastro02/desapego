@@ -84,15 +84,15 @@ fotoInput.addEventListener("change", () => {
     return;
   }
 
-  if (arquivo.size > 5 * 1024 * 1024) {
-    alert("A imagem deve ter no máximo 5 MB.");
+  if (arquivo.size > 4 * 1024 * 1024) {
+    alert("A imagem deve ter no máximo 4 MB.");
     fotoInput.value = "";
     limparPreview();
     return;
   }
 
-  fotoTemporaria = URL.createObjectURL(arquivo);
-  mostrarPreview(fotoTemporaria);
+  mostrarPreview(URL.createObjectURL(arquivo));
+  fotoTemporaria = previewFoto.src;
 });
 
 // LOGIN

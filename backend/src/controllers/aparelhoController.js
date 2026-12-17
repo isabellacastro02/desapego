@@ -1,28 +1,47 @@
 
 const mongoose = require("mongoose");
 const Anuncio = require("../models/Aparelho");
-const fs = require("fs");
-const path = require("path");
+const Foto = require("../models/Foto");
 
-function excluirArquivoFoto(foto) {
-  if (!foto || typeof foto !== "string") return;
+async function salvarFoto(arquivo) {
+  const foto = await Foto.create({
+    dados: arquivo.buffer,
+    tipo: arquivo.mimetype,
+  });
 
-  const nomeArquivo = path.basename(foto);
+  return `/api/fotos/${foto._id}`;
+}
 
-  if (foto.startsWith("/uploads/")) {
-    const caminho = path.join(__dirname, "../../uploads", nomeArquivo);
+async function excluirFoto(foto) {
+  if (!foto || !foto.startsWith("/api/fotos/")) return;
 
-    if (fs.existsSync(caminho)) {
-      fs.unlink(caminho, (erro) => {
-        if (erro) console.error("Erro ao excluir foto:", erro.message);
-      });
-    }
+  try {
+    await Foto.findByIdAndDelete(foto.split("/").pop());
+  } catch (erro) {
+    console.error("Erro ao excluir foto:", erro.message);
   }
 }
 
-function caminhoFoto(req) {
-  return req.file ? `/uploads/${req.file.filename}` : null;
-}
+// Mostrar a foto
+exports.foto = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const foto = mongoose.isValidObjectId(id) ? await Foto.findById(id) : null;
+
+    if (!foto) {
+      return res.status(404).json({
+        sucesso: false,
+        mensagem: "Foto não encontrada.",
+      });
+    }
+
+    res.set("Content-Type", foto.tipo);
+    res.set("Cache-Control", "public, max-age=86400");
+    return res.send(foto.dados);
+  } catch (error) {
+    return next(error);
+  }
+};
 
 // Verificar API
 exports.healthCheck = (req, res) => {
@@ -82,6 +101,8 @@ exports.buscarPorId = async (req, res, next) => {
 
 // Cadastrar anúncio
 exports.criar = async (req, res, next) => {
+  let fotoNova = null;
+
   try {
     const {
       nome,
@@ -117,8 +138,6 @@ exports.criar = async (req, res, next) => {
     const precoNumerico = Number(preco);
 
     if (!Number.isFinite(precoNumerico) || precoNumerico <= 0) {
-      excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(400).json({
         sucesso: false,
         mensagem: "Informe um preço válido.",
@@ -128,13 +147,13 @@ exports.criar = async (req, res, next) => {
     const numeroWhatsApp = String(whatsapp || "").replace(/\D/g, "");
 
     if (numeroWhatsApp.length < 10 || numeroWhatsApp.length > 13) {
-      excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(400).json({
         sucesso: false,
         mensagem: "Informe um número de WhatsApp válido.",
       });
     }
+
+    fotoNova = await salvarFoto(req.file);
 
     const novoAnuncio = new Anuncio({
       nome: nome.trim(),
@@ -143,7 +162,7 @@ exports.criar = async (req, res, next) => {
       estado,
       descricao: descricao.trim(),
       preco: precoNumerico,
-      foto: caminhoFoto(req),
+      foto: fotoNova,
       whatsapp: numeroWhatsApp,
     });
 
@@ -155,7 +174,7 @@ exports.criar = async (req, res, next) => {
       dados: anuncioSalvo,
     });
   } catch (error) {
-    if (req.file) excluirArquivoFoto(caminhoFoto(req));
+    await excluirFoto(fotoNova);
 
     if (error.name === "ValidationError") {
       const primeiroErro =
@@ -173,12 +192,12 @@ exports.criar = async (req, res, next) => {
 
 // Atualizar anúncio
 exports.atualizar = async (req, res, next) => {
+  let fotoNova = null;
+
   try {
     const { id } = req.params;
 
     if (!mongoose.isValidObjectId(id)) {
-      if (req.file) excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(400).json({
         sucesso: false,
         mensagem: "ID do anúncio inválido.",
@@ -191,8 +210,6 @@ exports.atualizar = async (req, res, next) => {
     });
 
     if (!anuncio) {
-      if (req.file) excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(404).json({
         sucesso: false,
         mensagem: "Anúncio não encontrado.",
@@ -215,13 +232,7 @@ exports.atualizar = async (req, res, next) => {
       }
     });
 
-    if (req.file) {
-      anuncio.foto = caminhoFoto(req);
-    }
-
     if (!anuncio.nome || anuncio.nome.trim().length < 2) {
-      if (req.file) excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(400).json({
         sucesso: false,
         mensagem: "O nome deve ter pelo menos 2 caracteres.",
@@ -235,8 +246,6 @@ exports.atualizar = async (req, res, next) => {
     }
 
     if (!Number.isFinite(anuncio.preco) || anuncio.preco <= 0) {
-      if (req.file) excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(400).json({
         sucesso: false,
         mensagem: "Informe um preço válido.",
@@ -252,8 +261,6 @@ exports.atualizar = async (req, res, next) => {
       anuncio.whatsapp.length < 10 ||
       anuncio.whatsapp.length > 13
     ) {
-      if (req.file) excluirArquivoFoto(caminhoFoto(req));
-
       return res.status(400).json({
         sucesso: false,
         mensagem: "Informe um número de WhatsApp válido.",
@@ -262,10 +269,15 @@ exports.atualizar = async (req, res, next) => {
 
     const fotoAntiga = anuncio.foto;
 
+    if (req.file) {
+      fotoNova = await salvarFoto(req.file);
+      anuncio.foto = fotoNova;
+    }
+
     const anuncioAtualizado = await anuncio.save();
 
-    if (req.file && fotoAntiga !== anuncioAtualizado.foto) {
-      excluirArquivoFoto(fotoAntiga);
+    if (fotoNova) {
+      await excluirFoto(fotoAntiga);
     }
 
     return res.status(200).json({
@@ -274,7 +286,7 @@ exports.atualizar = async (req, res, next) => {
       dados: anuncioAtualizado,
     });
   } catch (error) {
-    if (req.file) excluirArquivoFoto(caminhoFoto(req));
+    await excluirFoto(fotoNova);
 
     if (error.name === "ValidationError") {
       const primeiroErro =
@@ -314,7 +326,7 @@ exports.excluir = async (req, res, next) => {
       });
     }
 
-    excluirArquivoFoto(anuncioRemovido.foto);
+    await excluirFoto(anuncioRemovido.foto);
 
     return res.status(200).json({
       sucesso: true,

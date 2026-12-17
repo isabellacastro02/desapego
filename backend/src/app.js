@@ -28,19 +28,10 @@ app.use(express.urlencoded({ extended: true }));
 // Caminhos das pastas
 const publicPath = path.join(__dirname, '../public');
 const frontendPath = path.join(__dirname, '../../frontend');
-const uploadsPath = path.join(__dirname, '../uploads');
-
-// Criar pasta de uploads caso não exista
-if (!fs.existsSync(uploadsPath)) {
-  fs.mkdirSync(uploadsPath, { recursive: true });
-}
 
 // Arquivos estáticos
 app.use(express.static(frontendPath));
 app.use(express.static(publicPath));
-
-// Disponibilizar fotos dos produtos
-app.use('/uploads', express.static(uploadsPath));
 
 // Página inicial
 app.get('/', (req, res) => {
@@ -101,7 +92,7 @@ app.use((err, req, res, next) => {
 
   if (err instanceof multer.MulterError) {
     const mensagem = err.code === 'LIMIT_FILE_SIZE'
-      ? 'A imagem deve ter no máximo 5 MB.'
+      ? 'A imagem deve ter no máximo 4 MB.'
       : 'Não foi possível enviar a imagem.';
 
     return res.status(400).json({
